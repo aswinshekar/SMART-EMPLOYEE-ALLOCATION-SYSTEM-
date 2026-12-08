@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Monitoring Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Header -->
+        <header>
+            <div class="brand">
+                <div class="brand-icon-wrapper">
+                    <ion-icon name="scan-outline" style="font-size: 24px; color: #818cf8;"></ion-icon>
+                </div>
+                <div>
+                    <h1>Employee Allocation System</h1>
+                </div>
+            </div>
+            <div class="live-indicator">
+                <div class="pulse-dot"></div>
+                LIVE SYSTEM
+            </div>
+        </header>
+
+        <main>
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <h2>Real-Time Capacity</h2>
+                <div class="stat-card stagger-1" id="card-idle">
+                    <div class="stat-header">
+                        <ion-icon name="person-outline"></ion-icon>
+                        <span>Idle Staff</span>
+                    </div>
+                    <div class="stat-value" id="count-idle" style="color: var(--status-idle);">0</div>
+                </div>
+                <div class="stat-card stagger-2" id="card-occupied">
+                    <div class="stat-header">
+                        <ion-icon name="people-outline"></ion-icon>
+                        <span>Occupied</span>
+                    </div>
+                    <div class="stat-value" id="count-occupied" style="color: var(--status-occupied);">0</div>
+                </div>
+                <div class="stat-card stagger-3" id="card-out">
+                    <div class="stat-header">
+                        <ion-icon name="alert-circle-outline"></ion-icon>
+                        <span>Out of Zone</span>
+                    </div>
+                    <div class="stat-value" id="count-out" style="color: var(--status-out);">0</div>
+                </div>
+            </aside>
+
+            <!-- Main Content -->
+            <div class="content-area">
+                
+                <!-- Alert Banner -->
+                <div id="high-traffic-banner" class="high-traffic-banner">
+                    <div class="alert-icon-ring" style="background: rgba(245, 158, 11, 0.2);">
+                        <ion-icon name="warning" style="font-size: 24px; color: #f59e0b;"></ion-icon>
+                    </div>
+                    <div class="alert-message">
+                        <strong style="color: #fbbf24;">High Traffic Warning</strong>
+                        <span style="color: #fde68a;">All staff are currently occupied. Unattended customer alerts have been queued and will route to the next available employee.</span>
+                    </div>
+                </div>
+
+                <!-- Active Alerts Section -->
+                <section>
+                    <div class="section-header">
+                        <h2>
+                            <ion-icon name="warning-outline"></ion-icon>
+                            Active Triggers
+                        </h2>
+                    </div>
+                    <div id="alert-list" class="grid-container">
+                        <div class="empty-state">
+                            <ion-icon name="shield-checkmark-outline" style="font-size: 48px; margin-bottom: 10px; color: var(--status-idle);"></ion-icon>
+                            <div>All zones secure. No active alerts.</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Employee Status Section -->
+                <section>
+                    <div class="section-header">
+                        <h2>
+                            <ion-icon name="grid-outline"></ion-icon>
+                            Employee Matrix
+                        </h2>
+                        <span style="font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase;">Live Tracking</span>
+                    </div>
+                    <div id="employee-list" class="grid-container">
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
